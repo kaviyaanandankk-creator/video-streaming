@@ -1,0 +1,31 @@
+<h1>Hello!</h1>
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Video Streaming Platform</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<header>
+    <h1>My Video Streaming Platform</h1>
+    <a href="/upload">Upload Video</a>
+</header>
+
+<h2>Available Videos</h2>
+
+<div class="videos">
+    {% for video in videos %}
+    <div class="card">
+        <h3>{{ video.title }}</h3>
+        <p>{{ video.category }}</p>
+        <p>{{ video.description }}</p>
+        <a href="/watch/{{ video.id }}">Watch Video</a>
+    </div>
+    {% else %}
+    <p>No videos uploaded yet.</p>
+    {% endfor %}
+</div>
+
+</body>
+</html>
